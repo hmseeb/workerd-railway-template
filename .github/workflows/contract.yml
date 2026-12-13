@@ -1,0 +1,26 @@
+name: contract
+# Builds the image exactly as Railway does and checks the deployed behaviour:
+# serves on 8787 over IPv4 and IPv6, /health answers, and the Durable Object count
+# survives a container restart on a root-owned volume when run as root
+# (RAILWAY_RUN_UID=0), which is how the Railway template runs it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: static checks
+        run: python3 test/static_test.py
+      - name: build
+        run: docker build -t workerd-railway:ci .
+      - name: enable docker ipv6
+        run: |
+          echo '{"ipv6": true, "fixed-cidr-v6": "fd00:dead:beef::/48"}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+      - name: runtime contract
+        run: sh test/contract.sh workerd-railway:ci

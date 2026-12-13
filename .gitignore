@@ -1,0 +1,5 @@
+.cloudflare/
+.wrangler/
+node_modules/
+template-id*
+__pycache__/

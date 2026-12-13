@@ -1,0 +1,15 @@
+{
+  // Served by `workerd serve /app`. Same format as a Cloudflare Workers project.
+  "name": "workerd-on-railway",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // The workerd image has no esbuild: main and its imports must be plain ES modules.
+  "no_bundle": true,
+  "vars": {
+    "APP_NAME": "workerd on Railway"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "Counter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}
