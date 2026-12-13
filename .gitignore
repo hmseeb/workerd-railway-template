@@ -1,5 +1,5 @@
 .cloudflare/
 .wrangler/
 node_modules/
-template-id*
+template-id.test
 __pycache__/
